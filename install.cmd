@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title PSeriesUnlock Installer
+title P104Unlock Installer
 net session >nul 2>&1
 if %errorlevel%==0 goto :run
 echo Requesting administrator rights...

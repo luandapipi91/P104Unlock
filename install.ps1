@@ -1,5 +1,5 @@
 ﻿# =====================================================================
-#  PSeriesUnlock 一键安装：探测显卡 -> 写配置 -> 注册开机任务 -> 首次解锁验证
+#  P104Unlock 一键安装：探测显卡 -> 写配置 -> 注册开机任务 -> 首次解锁验证
 #  需要管理员权限（install.cmd 会自动提权）
 #  路径无关：整个文件夹拷到哪台机器哪个位置，都能直接跑这个脚本。
 # =====================================================================
@@ -18,7 +18,7 @@ $Vbs      = Join-Path $Root 'launch-hidden.vbs'
 $Run      = Join-Path $Root 'unlock-x16.ps1'
 $Cfg      = Join-Path $Root 'config.ini'
 $Report   = Join-Path $Root 'install-report.txt'
-$TaskName = 'PSeriesUnlock-AutoX16'
+$TaskName = 'P104Unlock-AutoX16'
 $script:Lines = @()
 
 function Say([string]$m) {
@@ -39,7 +39,7 @@ function Get-GpuList {
 }
 
 Say '================================================================'
-Say ' PSeriesUnlock 自动解锁 - 安装'
+Say ' P104Unlock 自动解锁 - 安装'
 Say (' 目录: ' + $Root)
 Say (' 时间: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'))
 Say '================================================================'
@@ -138,7 +138,7 @@ if ($pfCode -ne 0 -or (($pf -join "`r`n") -notmatch 'Gen[123]x(1|2|4|8|16)')) {
 Say ''
 Say '[4/5] 写入配置 config.ini'
 (@(
-    '; PSeriesUnlock 配置（install.cmd 自动生成，可手动修改后重新运行安装）'
+    '; P104Unlock 配置（install.cmd 自动生成，可手动修改后重新运行安装）'
     '; Bdf = 目标显卡的 PCI 地址；多张矿卡时必须写死'
     '; TargetWidth = 目标链路宽度（16 = x16）'
     '; Attempts = 依次在此秒数（从脚本启动算起）尝试解锁，成功即停'

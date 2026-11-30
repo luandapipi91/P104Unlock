@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title PSeriesUnlock Uninstaller
+title P104Unlock Uninstaller
 net session >nul 2>&1
 if %errorlevel%==0 goto :run
 echo Requesting administrator rights...

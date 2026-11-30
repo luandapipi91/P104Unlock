@@ -1,7 +1,7 @@
 ﻿# =====================================================================
-#  PSeriesUnlock - 开机静默自动解锁 PCIe 链路（Gen2 x16）
+#  P104Unlock - 开机静默自动解锁 PCIe 链路（Gen2 x16）
 #  本脚本路径无关：整个文件夹拷到任何位置都能用。
-#  由计划任务 PSeriesUnlock-AutoX16 -> launch-hidden.vbs 调用（无窗口）。
+#  由计划任务 P104Unlock-AutoX16 -> launch-hidden.vbs 调用（无窗口）。
 #
 #  调度：从脚本启动算起，在 config.ini 的 Attempts 时刻（默认 10/30/60 秒）
 #        依次尝试解锁，任意一次成功就立即停止并退出。
@@ -108,7 +108,7 @@ function Write-Result([string]$State, $Link, [string]$Extra) {
     ) -join "`r`n") | Out-File -LiteralPath $Result -Encoding UTF8
 }
 
-Write-Log '=== PSeriesUnlock auto x16 start ==='
+Write-Log '=== P104Unlock auto x16 start ==='
 Write-Log ('root=' + $Root)
 Write-Log ('user=' + $env:USERNAME + ' elevated=' +
     ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))

@@ -1,14 +1,14 @@
 ﻿# =====================================================================
-#  PSeriesUnlock 卸载：删除开机任务（可选连同本文件夹一起删除）
+#  P104Unlock 卸载：删除开机任务（可选连同本文件夹一起删除）
 # =====================================================================
 param([switch]$RemoveFiles, [switch]$Yes)
 
 $ErrorActionPreference = 'Continue'
 $Root     = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
-$TaskName = 'PSeriesUnlock-AutoX16'
+$TaskName = 'P104Unlock-AutoX16'
 
 Write-Host '================================================================'
-Write-Host ' PSeriesUnlock 自动解锁 - 卸载'
+Write-Host ' P104Unlock 自动解锁 - 卸载'
 Write-Host (' 目录: ' + $Root)
 Write-Host '================================================================'
 

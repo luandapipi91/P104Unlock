@@ -51,7 +51,7 @@ PCIe 链路速率/宽度是**每次上电重新协商**的。矿卡 VBIOS 把链
 | 2 | 探测本机矿卡，自动取得它的 PCI 地址（不是写死的 `0000:01:00.0`） |
 | 3 | 只读预检：确认解锁驱动能加载、链路读得到（不改任何寄存器） |
 | 4 | 生成 `config.ini` |
-| 5 | 注册开机任务 `PSeriesUnlock-AutoX16`（登录即启动、最高权限、无窗口） |
+| 5 | 注册开机任务 `P104Unlock-AutoX16`（登录即启动、最高权限、无窗口） |
 | 6 | 立刻解锁一次并打印结果 |
 
 安装日志会写到 `install-report.txt`。
@@ -91,7 +91,7 @@ machine=xxx
 bdf=0000:01:00.0
 state=success
 link=Gen2x16
-log=C:\PSeriesUnlock\logs\unlock-20261130-223739.log
+log=C:\P104Unlock\logs\unlock-20261130-223739.log
 note=round 1
 ```
 
@@ -137,7 +137,7 @@ LastChanceSeconds=0       ; 所有尝试都失败后再兜底一次的时刻，0
 - 选 `1`：只删除计划任务，文件保留
 - 选 `2`：删除计划任务 + 整个文件夹
 
-想临时关掉，也可以在「任务计划程序」里禁用 `PSeriesUnlock-AutoX16`。
+想临时关掉，也可以在「任务计划程序」里禁用 `P104Unlock-AutoX16`。
 
 > 不要删除 `C:\ProgramData\PSeriesUnlockNative\<bdf>.state`，那是解锁引擎写入的
 > 寄存器原值备份，链路异常中断后靠它恢复。
