@@ -1,9 +1,13 @@
 ﻿; P104Unlock 配置模板
 ; 复制成 config.ini 后按需修改（install.cmd 也会自动生成）
 ;
-; Bdf         = 目标显卡的 PCI 地址；多张矿卡时必须写死
-; TargetWidth = 目标链路宽度（16 = x16）
-; DelaySeconds= 登录后延迟多少秒开始解锁（驱动没就绪就调大）
+; Bdf               = 目标显卡的 PCI 地址；多张矿卡时必须写死
+; TargetWidth       = 目标链路宽度（16 = x16）
+; Attempts          = 依次在这些秒数（从脚本启动算）尝试解锁，成功即停
+; DelaySeconds      = 计划任务在登录后多少秒启动（0 = 登录即启动）
+; LastChanceSeconds = 所有尝试都失败后再兜底一次的时刻，0 = 不启用
 Bdf=0000:01:00.0
 TargetWidth=16
-DelaySeconds=30
+Attempts=10,30,60
+DelaySeconds=0
+LastChanceSeconds=0

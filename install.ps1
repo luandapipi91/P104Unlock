@@ -81,14 +81,18 @@ if ($gpus.Count -eq 0) {
 foreach ($g in $gpus) { Say ('      ' + $g.Bdf + '   DEV_' + $g.Dev) }
 
 $oldCfgBdf = ''
+$attempts = '10,30,60'
+$lastChance = 0
 if (Test-Path -LiteralPath $Cfg) {
     foreach ($line in (Get-Content -LiteralPath $Cfg -ErrorAction SilentlyContinue)) {
         if ($line -match '^\s*Bdf\s*=\s*(\S+)') { $oldCfgBdf = $matches[1] }
         if ($line -match '^\s*TargetWidth\s*=\s*(\d+)') { $targetWidth = [int]$matches[1] }
+        if ($line -match '^\s*Attempts\s*=\s*([0-9,\s]+)') { $attempts = $matches[1].Trim() }
+        if ($line -match '^\s*LastChanceSeconds\s*=\s*(\d+)') { $lastChance = [int]$matches[1] }
     }
 }
 if (-not $targetWidth) { $targetWidth = 16 }
-if ($DelaySeconds -le 0) { $DelaySeconds = 30 }
+if ($DelaySeconds -lt 0) { $DelaySeconds = 0 }
 
 $chosen = ''
 if ($Bdf) {
@@ -137,10 +141,14 @@ Say '[4/5] 写入配置 config.ini'
     '; PSeriesUnlock 配置（install.cmd 自动生成，可手动修改后重新运行安装）'
     '; Bdf = 目标显卡的 PCI 地址；多张矿卡时必须写死'
     '; TargetWidth = 目标链路宽度（16 = x16）'
-    '; DelaySeconds = 登录后延迟多少秒开始解锁'
+    '; Attempts = 依次在此秒数（从脚本启动算起）尝试解锁，成功即停'
+    '; DelaySeconds = 计划任务在登录后多少秒启动（0 = 登录即启动）'
+    '; LastChanceSeconds = 所有尝试都失败后再兜底一次的时刻，0 = 不启用'
     ('Bdf=' + $chosen)
     ('TargetWidth=' + $targetWidth)
+    ('Attempts=' + $attempts)
     ('DelaySeconds=' + $DelaySeconds)
+    ('LastChanceSeconds=' + $lastChance)
 ) -join "`r`n") | Out-File -LiteralPath $Cfg -Encoding UTF8
 Say ('      ' + $Cfg)
 
@@ -158,7 +166,7 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 Say ('      动作: wscript.exe //nologo //B "' + $Vbs + '"')
-Say ('      触发: 登录后 ' + $DelaySeconds + ' 秒   权限: 最高   窗口: 无')
+Say ('      触发: 登录后 ' + $DelaySeconds + ' 秒启动；尝试时刻 t=' + $attempts + 's，成功即停   权限: 最高   窗口: 无')
 
 # ---------- 首次解锁验证 ----------
 if (-not $NoFirstRun) {
