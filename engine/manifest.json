@@ -1,0 +1,67 @@
+﻿{
+  "PythonDifferentialCases": 7,
+  "Broadwell1601ValidationSource": "User reported successful unlock on 2026-11-02; success log not supplied",
+  "DriverBinaryAbiEmulationPassed": false,
+  "Broadwell1601HardwareUnlockVerified": true,
+  "Broadwell1601P104Only": true,
+  "Created": "2026-11-07T00:35:03.0105975+08:00",
+  "P102AutoSelectionAvailable": true,
+  "RequiresDotNet": false,
+  "AllowBusyAvailable": true,
+  "SupportsNativeRecoveryV3": true,
+  "AutoPegAvailable": true,
+  "ExecutableSHA256": "875E0C7CE8EA4D732982EEC1E44FD762D31014B16472E4161EC6DF882C7AE249",
+  "ExperimentalWidthBit29Default": false,
+  "DriverBackends": [
+    "seavo",
+    "bsrcio",
+    "mydrivers"
+  ],
+  "SupportedMiningGpuIds": [
+    "10DE:1B07",
+    "10DE:1B87",
+    "10DE:1BC7",
+    "10DE:1C07",
+    "10DE:1C09"
+  ],
+  "Language": "Native C++17",
+  "AllowBusyDefault": false,
+  "AutoPegControllerIds": [
+    "8086:0C01",
+    "8086:1901",
+    "8086:1601"
+  ],
+  "PythonDifferentialPassed": true,
+  "ReleaseVersion": "4.5",
+  "ExperimentalVbiosWidthDefault": false,
+  "DriverBinaryAbiEmulationCases": 27,
+  "DriverSHA256": "9ADE632E54C3F5E8C75EAF636F2910BAD3A8A07D6F078E48C9641D3AF1FE811C",
+  "RecoveryVersion": 4,
+  "TargetWidths": [
+    8,
+    16
+  ],
+  "ExperimentalVbiosWidthAvailable": true,
+  "RequiresVCRedist": false,
+  "ExperimentalWidthBit29Available": true,
+  "Architecture": "x64",
+  "P102HardwareUnlockVerified": false,
+  "AddedModelsHardwareVerified": false,
+  "ResearchStatusReadOnly": true,
+  "AutoPegDefault": false,
+  "SupportsNativeRecoveryV2": true,
+  "Runtime": "Static MSVC /MT",
+  "HardwareExecuted": false,
+  "SupportsNativeRecoveryV1": true,
+  "UpstreamWidthGuardExplained": true,
+  "P102VbiosFingerprintRequired": false,
+  "DefaultTargetWidth": 16,
+  "RequiresPowerShellAtRuntime": false,
+  "P102AutoPegControllerIds": [
+    "8086:0C01",
+    "8086:1901"
+  ],
+  "DriverDiagnosticsReadOnly": true,
+  "DiagnosticCollectionDiscardedOnFullUnlockSuccess": true,
+  "MinimumSuccessfulUnlockWidth": 8
+}
